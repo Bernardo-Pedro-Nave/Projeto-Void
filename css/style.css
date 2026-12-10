@@ -551,3 +551,19 @@ footer span {
 @media(max-width:768px){.contact-layout{grid-template-columns:1fr}.contact-section{padding:75px 7%}}
 
 .contact-socials{display:grid;gap:16px;align-content:start}.contact-link{display:flex;flex-direction:column;gap:8px;width:100%;max-width:440px;padding:24px;background:#141414;border:1px solid #333;text-decoration:none;transition:.25s}.contact-link strong{font:600 22px 'Oswald',sans-serif;letter-spacing:2px;color:#fff}.contact-link span{font-size:13px;color:#999;line-height:1.6}.contact-link:hover{border-color:#C1121F;transform:translateY(-3px)}.whatsapp-link:hover strong{color:#25D366}.instagram-link:hover strong{color:#E879A9}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+section[id] {
+    scroll-margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
