@@ -11,7 +11,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
  </head>
  <body class="admin-page">
-  <header class="admin-header">
+  <section class="admin-login" id="admin-login">
+   <div class="admin-login-card">
+    <span>PLANET INK TATTOO</span>
+    <h1>ACESSO <strong>RESTRITO.</strong></h1>
+    <p>Entre com a conta administrativa do estúdio.</p>
+    <form id="admin-login-form">
+     <label for="admin-email">E-mail</label>
+     <input id="admin-email" type="email" autocomplete="username" required placeholder="E-mail administrativo"/>
+     <label for="admin-password">Senha</label>
+     <input id="admin-password" type="password" autocomplete="current-password" required placeholder="Sua senha"/>
+     <button type="submit">ENTRAR NO PAINEL</button>
+     <p id="login-message" role="status"></p>
+    </form>
+   </div>
+  </section>
+  <header class="admin-header" hidden>
    <a class="logo" href="index.html" aria-label="Planet Ink Tattoo">
     PLANET INK
     <span>
@@ -35,11 +50,9 @@
      EST&Uacute;DIO
     </a>
    </nav>
-   <a class="admin-back" href="index.html">
-    VER SITE
-   </a>
+   <div class="admin-header-actions"><button class="secondary-btn" id="admin-logout" type="button">SAIR</button><a class="admin-back" href="index.html">VER SITE</a></div>
   </header>
-  <main class="admin-container">
+  <main class="admin-container" hidden>
    <section class="welcome" id="dashboard">
     <span>
      &Aacute;REA ADMINISTRATIVA
@@ -237,7 +250,7 @@
      </button>
     </form>
     <p class="admin-note">
-     As informa&ccedil;&otilde;es salvas aqui s&atilde;o exibidas no site p&uacute;blico deste navegador.
+     As informações salvas aqui são sincronizadas com o site público pela nuvem.
     </p>
    </section>
    <section class="admin-section" id="configuracoes">
@@ -248,7 +261,7 @@
      </span>
     </h2>
     <p class="admin-note">
-     Os dados desta vers&atilde;o ficam salvos localmente no navegador. N&atilde;o existe autentica&ccedil;&atilde;o segura nesta vers&atilde;o. Antes de publicar para uso real, &eacute; necess&aacute;rio adicionar servidor, banco de dados e login protegido.
+     Os dados do site são armazenados no Supabase. O acesso de edição exige uma conta administrativa.
     </p>
     <button id="export-data" type="button">
      EXPORTAR DADOS JSON
@@ -258,6 +271,8 @@
     </button>
    </section>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
   <script src="js/utils.js">
   </script>
   <script src="js/artists.js">

@@ -79,7 +79,7 @@
             try {
                 const id = document.getElementById("work-id").value || crypto.randomUUID();
                 const old = await Store.get("works", id);
-                const photo = file.files[0] ? await Store.fileToDataURL(file.files[0]) : old?.photo;
+                const photo = file.files[0] ? await Store.uploadImage(file.files[0], "works") : old?.photo;
                 if (!photo) { alert("Escolha uma fotografia."); return; }
                 await Store.put("works", {
                     id, photo, category: document.getElementById("work-category").value,

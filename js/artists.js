@@ -91,7 +91,7 @@
             try {
                 const id = document.getElementById("artist-id").value || crypto.randomUUID();
                 const old = await Store.get("artists", id);
-                const photo = file.files[0] ? await Store.fileToDataURL(file.files[0]) : old?.photo;
+                const photo = file.files[0] ? await Store.uploadImage(file.files[0], "artists") : old?.photo;
                 if (!photo) { alert("Escolha uma fotografia."); return; }
                 await Store.put("artists", {
                     id, name: document.getElementById("artist-name").value.trim(),
