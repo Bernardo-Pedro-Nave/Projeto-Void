@@ -1,21 +1,185 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOID — Tattoo & Piercing</title><link rel="stylesheet" href="css/style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-</head>
-<body>
-<header class="header"><a href="#" class="logo">VOID<span>.</span></a><nav class="navigation"><a href="#home">INÍCIO</a><a href="#tattoo">TATTOO</a><a href="#piercing">PIERCING</a><a href="#studio">ESTÚDIO</a></nav><a href="#contato" class="header-button">CONTATO</a></header>
-<main>
-<section class="hero" id="home"><div class="hero-content"><span class="hero-subtitle">TATTOO & PIERCING STUDIO</span><h1>SUA PELE.<br>SUA <span>ARTE.</span></h1><p>Mais que estética. Uma forma de expressão, identidade e personalidade.</p><div class="hero-buttons"><a href="#tattoo" class="button-primary">EXPLORAR TRABALHOS</a><a href="#studio" class="button-secondary">CONHEÇA O ESTÚDIO</a></div></div><div class="hero-image"><div class="image-overlay"></div><span class="image-label">ART IS FOREVER</span></div></section>
-<section class="portfolio" id="tattoo"><div class="section-heading"><span>01 / NOSSO PORTFÓLIO</span><h2>ARTE NA PELE.</h2><p>Trabalhos que representam identidade e expressão.</p></div>
-<div class="portfolio-category"><div class="category-heading"><h3>TATTOO<span>.</span></h3><span>01 — TATUAGENS</span></div><div class="gallery-grid" id="public-tattoo-list"></div></div>
-<div class="portfolio-category" id="piercing"><div class="category-heading"><h3>PIERCING<span>.</span></h3><span>02 — PERFURAÇÕES</span></div><div class="gallery-grid" id="public-piercing-list"></div></div></section>
-<section class="artists" id="studio"><div class="section-heading"><span>02 / NOSSA EQUIPE</span><h2>OS ARTISTAS.</h2><p>Por trás de cada trabalho existe uma mente criativa.</p></div><div class="artists-grid" id="public-artist-list"></div></section>
-<section class="services"><div class="section-heading"><span>03 / O QUE FAZEMOS</span><h2>NOSSOS SERVIÇOS</h2></div><div class="service-container" id="public-service-list"></div></section>
-<section class="contact-section" id="contato"><div class="section-heading"><span>04 / FALE CONOSCO</span><h2>VAMOS CONVERSAR.</h2><p>Envie uma solicitação para entrar em contato com o estúdio.</p></div><div class="contact-layout"><div class="studio-details" id="public-studio-details"></div><form id="appointment-form" class="contact-form"><label>Seu nome</label><input id="booking-name" required maxlength="80"><label>WhatsApp</label><input id="booking-phone" required maxlength="25"><label>Serviço desejado</label><select id="booking-service" required><option value="">Selecione</option></select><label>Artista (opcional)</label><input id="booking-artist" maxlength="80"><label>Data desejada</label><input id="booking-date" type="date"><label>Conte um pouco sobre sua ideia</label><textarea id="booking-message" rows="4" maxlength="1000"></textarea><button type="submit">ENVIAR SOLICITAÇÃO</button><p id="booking-feedback" class="form-feedback" aria-live="polite"></p></form></div></section>
-</main><footer id="footer"><p>VOID. — TATTOO & PIERCING</p><span>EXPRESS YOURSELF.</span><a href="admin.html">ÁREA ADMINISTRATIVA</a></footer>
-<script src="js/utils.js"></script><script src="js/artists.js"></script><script src="js/works.js"></script><script src="js/public.js"></script>
-</body></html>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   VOID &mdash; Tattoo &amp; Piercing
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <a class="logo" href="#">
+    VOID
+    <span>
+     .
+    </span>
+   </a>
+   <nav class="navigation">
+    <a href="#home">
+     IN&Iacute;CIO
+    </a>
+    <a href="#tattoo">
+     TATTOO
+    </a>
+    <a href="#piercing">
+     PIERCING
+    </a>
+    <a href="#studio">
+     EST&Uacute;DIO
+    </a>
+   </nav>
+   <a class="header-button" href="#contato">
+    CONTATO
+   </a>
+  </header>
+  <main>
+   <section class="hero" id="home">
+    <div class="hero-content">
+     <span class="hero-subtitle">
+      TATTOO &amp; PIERCING STUDIO
+     </span>
+     <h1>
+      SUA PELE.
+      <br/>
+      SUA
+      <span>
+       ARTE.
+      </span>
+     </h1>
+     <p>
+      Mais que est&eacute;tica. Uma forma de express&atilde;o, identidade e personalidade.
+     </p>
+     <div class="hero-buttons">
+      <a class="button-primary" href="#tattoo">
+       EXPLORAR TRABALHOS
+      </a>
+      <a class="button-secondary" href="#studio">
+       CONHE&Ccedil;A O EST&Uacute;DIO
+      </a>
+     </div>
+    </div>
+    <div class="hero-image">
+     <div class="image-overlay">
+     </div>
+     <span class="image-label">
+      ART IS FOREVER
+     </span>
+    </div>
+   </section>
+   <section class="portfolio" id="tattoo">
+    <div class="section-heading">
+     <span>
+      01 / NOSSO PORTF&Oacute;LIO
+     </span>
+     <h2>
+      ARTE NA PELE.
+     </h2>
+     <p>
+      Trabalhos que representam identidade e express&atilde;o.
+     </p>
+    </div>
+    <div class="portfolio-category">
+     <div class="category-heading">
+      <h3>
+       TATTOO
+       <span>
+        .
+       </span>
+      </h3>
+      <span>
+       01 &mdash; TATUAGENS
+      </span>
+     </div>
+     <div class="gallery-grid" id="public-tattoo-list">
+     </div>
+    </div>
+    <div class="portfolio-category" id="piercing">
+     <div class="category-heading">
+      <h3>
+       PIERCING
+       <span>
+        .
+       </span>
+      </h3>
+      <span>
+       02 &mdash; PERFURA&Ccedil;&Otilde;ES
+      </span>
+     </div>
+     <div class="gallery-grid" id="public-piercing-list">
+     </div>
+    </div>
+   </section>
+   <section class="artists" id="studio">
+    <div class="section-heading">
+     <span>
+      02 / NOSSA EQUIPE
+     </span>
+     <h2>
+      OS ARTISTAS.
+     </h2>
+     <p>
+      Por tr&aacute;s de cada trabalho existe uma mente criativa.
+     </p>
+    </div>
+    <div class="artists-grid" id="public-artist-list">
+    </div>
+   </section>
+   <section class="services">
+    <div class="section-heading">
+     <span>
+      03 / O QUE FAZEMOS
+     </span>
+     <h2>
+      NOSSOS SERVI&Ccedil;OS
+     </h2>
+    </div>
+    <div class="service-container" id="public-service-list">
+    </div>
+   </section>
+   <section class="contact-section" id="contato">
+    <div class="section-heading">
+     <span>
+      04 / FALE CONOSCO
+     </span>
+     <h2>
+      VAMOS CONVERSAR.
+     </h2>
+     <p>
+      Escolha seu canal preferido e fale diretamente com nossa equipe.
+     </p>
+    </div>
+    <div class="contact-layout">
+     <div class="studio-details" id="public-studio-details">
+     </div>
+     <div class="contact-socials" id="public-contact-links">
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer id="footer">
+   <p>
+    VOID. &mdash; TATTOO &amp; PIERCING
+   </p>
+   <span>
+    EXPRESS YOURSELF.
+   </span>
+   <a href="admin.html">
+    &Aacute;REA ADMINISTRATIVA
+   </a>
+  </footer>
+  <script src="js/utils.js">
+  </script>
+  <script src="js/artists.js">
+  </script>
+  <script src="js/works.js">
+  </script>
+  <script src="js/public.js">
+  </script>
+ </body>
+</html>
+

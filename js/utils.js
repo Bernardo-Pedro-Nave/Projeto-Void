@@ -85,7 +85,14 @@
 
     async function seedDefaults() {
         const seeded = await get("settings", "seeded");
-        if (seeded) return;
+        if (seeded) {
+            const currentSettings = await get("settings", "studio") || {};
+            let changed = false;
+            if (!currentSettings.whatsapp) { currentSettings.whatsapp = "5581994395552"; changed = true; }
+            if (!currentSettings.instagram) { currentSettings.instagram = "@bern.pedro"; changed = true; }
+            if (changed) await put("settings", { ...currentSettings, id: "studio" });
+            return;
+        }
         const defaultsArtists = [
             { id: "artist-alex", name: "ALEX", specialty: "BLACKWORK / REALISMO", bio: "Arte em cada detalhe. Especialista em composições marcantes e contrastes.", instagram: "", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900" },
             { id: "artist-maya", name: "MAYA", specialty: "FINE LINE / OLD SCHOOL", bio: "Delicadeza, personalidade e criatividade em cada desenho.", instagram: "", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900" },
@@ -104,7 +111,7 @@
         for (const item of defaultsArtists) await put("artists", item);
         for (const item of defaultsWorks) await put("works", item);
         for (const item of defaultsServices) await put("services", item);
-        await put("settings", { id: "studio", name: "VOID — Tattoo & Piercing", description: "Mais que estética. Uma forma de expressão, identidade e personalidade.", address: "", hours: "", whatsapp: "", instagram: "" });
+        await put("settings", { id: "studio", name: "VOID — Tattoo & Piercing", description: "Mais que estética. Uma forma de expressão, identidade e personalidade.", address: "", hours: "", whatsapp: "5581994395552", instagram: "@bern.pedro" });
         await put("settings", { id: "seeded", value: true });
     }
 
