@@ -1,0 +1,161 @@
+(function () {
+    const Store = window.VOIDStore;
+    const $ = id => document.getElementById(id);
+
+    async function renderServices() {
+        const list = $("service-list");
+        if (!list) return;
+        const services = await Store.all("services");
+        list.innerHTML = "";
+        services.forEach(service => {
+            const card = Store.el("article", "admin-item");
+            const details = Store.el("div", "admin-item-details");
+            details.append(Store.el("h3", "", service.name), Store.el("p", "", service.description));
+            details.append(Store.el("p", "service-price-admin", service.price ? "A partir de " + Number(service.price).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "Preço sob consulta"));
+            const actions = Store.el("div", "item-actions");
+            const edit = Store.el("button", "secondary-btn", "EDITAR");
+            edit.type = "button";
+            edit.addEventListener("click", () => {
+                $("service-id").value = service.id; $("service-name").value = service.name;
+                $("service-description").value = service.description; $("service-price").value = service.price || "";
+                $("service-submit").textContent = "SALVAR ALTERAÇÕES";
+                $("service-form").scrollIntoView({ behavior: "smooth" });
+            });
+            const del = Store.el("button", "danger-btn", "REMOVER");
+            del.type = "button";
+            del.addEventListener("click", async () => {
+                if (!confirm("Remover este serviço?")) return;
+                await Store.remove("services", service.id); renderServices(); renderPublicServices(); updateDashboard();
+            });
+            actions.append(edit, del); card.append(details, actions); list.append(card);
+        });
+    }
+
+    async function renderPublicServices() {
+        const container = $("public-service-list");
+        const select = $("booking-service");
+        if (!container || !select) return;
+        const services = await Store.all("services");
+        container.innerHTML = ""; select.innerHTML = '<option value="">Selecione</option>';
+        services.forEach(service => {
+            const card = Store.el("article", "service-card");
+            card.append(Store.el("span", "", "VOID"), Store.el("h3", "", service.name), Store.el("p", "", service.description));
+            if (service.price) card.append(Store.el("strong", "service-price", "A partir de " + Number(service.price).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })));
+            container.append(card);
+            const option = Store.el("option", "", service.name);
+            option.value = service.name; select.append(option);
+        });
+    }
+
+    function initServices() {
+        const form = $("service-form");
+        if (!form) return;
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const id = $("service-id").value || crypto.randomUUID();
+            await Store.put("services", { id, name: $("service-name").value.trim(), description: $("service-description").value.trim(), price: $("service-price").value });
+            form.reset(); $("service-id").value = ""; $("service-submit").textContent = "ADICIONAR SERVIÇO";
+            await renderServices(); await renderPublicServices(); updateDashboard();
+        });
+        renderServices();
+    }
+
+    async function renderStudio() {
+        const settings = await Store.get("settings", "studio");
+        if (!settings) return;
+        $("studio-name").value = settings.name || "";
+        $("studio-description").value = settings.description || "";
+        $("studio-address").value = settings.address || "";
+        $("studio-hours").value = settings.hours || "";
+        $("studio-whatsapp").value = settings.whatsapp || "";
+        $("studio-instagram").value = settings.instagram || "";
+    }
+
+    async function renderPublicStudio() {
+        const settings = await Store.get("settings", "studio") || {};
+        const box = $("public-studio-details");
+        if (!box) return;
+        box.innerHTML = "";
+        [settings.name || "VOID — Tattoo & Piercing", settings.address, settings.hours].filter(Boolean).forEach((value, i) => box.append(Store.el(i === 0 ? "h3" : "p", "", value)));
+        if (settings.whatsapp) {
+            const link = Store.el("a", "button-primary", "WHATSAPP");
+            link.href = "https://wa.me/" + settings.whatsapp.replace(/\D/g, "");
+            link.target = "_blank"; link.rel = "noopener"; box.append(link);
+        }
+        if (settings.instagram) {
+            const link = Store.el("a", "button-secondary", "INSTAGRAM");
+            link.href = settings.instagram.startsWith("http") ? settings.instagram : "https://instagram.com/" + settings.instagram.replace("@", "");
+            link.target = "_blank"; link.rel = "noopener"; box.append(link);
+        }
+    }
+
+    async function renderAppointments() {
+        const list = $("appointment-list");
+        if (!list) return;
+        const appointments = (await Store.all("appointments")).sort((a, b) => b.createdAt - a.createdAt);
+        list.innerHTML = "";
+        if (!appointments.length) { list.append(Store.el("p", "admin-note", "Nenhuma solicitação recebida neste navegador.")); return; }
+        appointments.forEach(item => {
+            const card = Store.el("article", "admin-item");
+            const details = Store.el("div", "admin-item-details");
+            details.append(Store.el("h3", "", item.name + " — " + item.service));
+            details.append(Store.el("p", "", "WhatsApp: " + item.phone + (item.date ? " • Data desejada: " + item.date : "")));
+            if (item.artist) details.append(Store.el("p", "", "Artista: " + item.artist));
+            if (item.message) details.append(Store.el("p", "", item.message));
+            details.append(Store.el("p", "admin-note", "Status: " + item.status));
+            const actions = Store.el("div", "item-actions");
+            const status = Store.el("button", "secondary-btn", "MARCAR COMO CONTATADO");
+            status.type = "button";
+            status.addEventListener("click", async () => { item.status = "Contatado"; await Store.put("appointments", item); renderAppointments(); });
+            const del = Store.el("button", "danger-btn", "REMOVER");
+            del.type = "button";
+            del.addEventListener("click", async () => { if (confirm("Remover esta solicitação?")) { await Store.remove("appointments", item.id); renderAppointments(); updateDashboard(); } });
+            actions.append(status, del); card.append(details, actions); list.append(card);
+        });
+    }
+
+    async function updateDashboard() {
+        const [works, artists, services, appointments] = await Promise.all(["works", "artists", "services", "appointments"].map(Store.all));
+        $("stat-works").textContent = works.length;
+        $("stat-artists").textContent = artists.length;
+        $("stat-services").textContent = services.length;
+        $("stat-appointments").textContent = appointments.length;
+    }
+    window.updateDashboard = updateDashboard;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        if (!$("work-form")) return;
+        await Store.seedDefaults();
+        window.VOIDArtists.init();
+        window.VOIDWorks.init();
+        initServices();
+        await renderStudio();
+        await renderAppointments();
+        await updateDashboard();
+
+        $("studio-form").addEventListener("submit", async event => {
+            event.preventDefault();
+            await Store.put("settings", { id: "studio", name: $("studio-name").value.trim(), description: $("studio-description").value.trim(), address: $("studio-address").value.trim(), hours: $("studio-hours").value.trim(), whatsapp: $("studio-whatsapp").value.trim(), instagram: $("studio-instagram").value.trim() });
+            alert("Informações do estúdio salvas neste navegador.");
+        });
+
+        document.querySelectorAll("[data-reset]").forEach(button => button.addEventListener("click", () => {
+            const form = $(button.dataset.reset); form.reset();
+            const id = form.querySelector('input[type="hidden"]'); if (id) id.value = "";
+            const preview = form.querySelector(".form-preview"); if (preview) preview.hidden = true;
+            const submit = form.querySelector('button[type="submit"]');
+            if (submit) submit.textContent = form.id === "artist-form" ? "ADICIONAR ARTISTA" : form.id === "work-form" ? "ADICIONAR TRABALHO" : "ADICIONAR SERVIÇO";
+        }));
+
+        $("export-data").addEventListener("click", async () => {
+            const data = {};
+            for (const name of ["artists", "works", "services", "appointments", "settings"]) data[name] = await Store.all(name);
+            const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+            const a = document.createElement("a"); a.href = url; a.download = "void-backup.json"; a.click(); URL.revokeObjectURL(url);
+        });
+        $("clear-data").addEventListener("click", async () => {
+            if (!confirm("Isso apagará todos os dados salvos neste navegador. Continuar?")) return;
+            await Store.clearAll(); location.reload();
+        });
+    });
+})();

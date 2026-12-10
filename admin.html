@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOID — Administração</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+<header class="admin-header">
+<a href="index.html" class="logo">VOID<span>.</span></a>
+<nav class="admin-nav">
+<a href="#dashboard">PAINEL</a><a href="#trabalhos">PORTFÓLIO</a><a href="#artistas">ARTISTAS</a><a href="#servicos">SERVIÇOS</a><a href="#estudio">ESTÚDIO</a><a href="#agendamentos">AGENDAMENTOS</a>
+</nav>
+<a href="index.html" class="admin-back">VER SITE</a>
+</header>
+<main class="admin-container">
+<section class="welcome" id="dashboard"><span>ÁREA ADMINISTRATIVA</span><h1>PAINEL DE <span>CONTROLE.</span></h1><p>Gerencie o conteúdo e as solicitações da VOID.</p></section>
+<section class="stats-grid">
+<article class="stat-card"><span>TRABALHOS</span><strong id="stat-works">0</strong></article>
+<article class="stat-card"><span>ARTISTAS</span><strong id="stat-artists">0</strong></article>
+<article class="stat-card"><span>SERVIÇOS</span><strong id="stat-services">0</strong></article>
+<article class="stat-card"><span>AGENDAMENTOS</span><strong id="stat-appointments">0</strong></article>
+</section>
+<section class="admin-section" id="trabalhos">
+<h2>PORTFÓLIO<span>.</span></h2>
+<form id="work-form" class="admin-form">
+<input type="hidden" id="work-id">
+<label>Imagem</label><input type="file" id="work-photo" accept="image/*">
+<img id="work-preview" class="form-preview" hidden alt="Prévia do trabalho">
+<label>Categoria</label><select id="work-category"><option value="tattoo">Tattoo</option><option value="piercing">Piercing</option></select>
+<label>Descrição</label><input id="work-description" required maxlength="90" placeholder="Ex: Blackwork floral">
+<label>Artista responsável</label><input id="work-artist" placeholder="Nome do artista">
+<label class="check-line"><input type="checkbox" id="work-featured"> Destacar no portfólio</label>
+<div class="form-actions"><button type="submit" id="work-submit">ADICIONAR TRABALHO</button><button type="button" class="secondary-btn" data-reset="work-form">CANCELAR</button></div>
+</form>
+<div class="admin-list" id="work-list"></div>
+</section>
+<section class="admin-section" id="artistas">
+<h2>ARTISTAS<span>.</span></h2>
+<form id="artist-form" class="admin-form">
+<input type="hidden" id="artist-id">
+<label>Nome</label><input id="artist-name" required maxlength="60" placeholder="Nome artístico">
+<label>Especialidade</label><input id="artist-specialty" required maxlength="100" placeholder="Ex: Blackwork / Realismo">
+<label>Biografia</label><textarea id="artist-bio" rows="3" placeholder="Apresentação do profissional"></textarea>
+<label>Instagram (usuário ou link)</label><input id="artist-instagram" placeholder="@usuario">
+<label>Fotografia</label><input type="file" id="artist-photo" accept="image/*">
+<img id="artist-preview" class="form-preview" hidden alt="Prévia do artista">
+<div class="form-actions"><button type="submit" id="artist-submit">ADICIONAR ARTISTA</button><button type="button" class="secondary-btn" data-reset="artist-form">CANCELAR</button></div>
+</form>
+<div class="admin-list" id="artist-list"></div>
+</section>
+<section class="admin-section" id="servicos">
+<h2>SERVIÇOS E PREÇOS<span>.</span></h2>
+<form id="service-form" class="admin-form">
+<input type="hidden" id="service-id">
+<label>Nome do serviço</label><input id="service-name" required placeholder="Ex: Tatuagem personalizada">
+<label>Descrição</label><textarea id="service-description" rows="2" required placeholder="Descreva o serviço"></textarea>
+<label>Preço inicial (R$)</label><input id="service-price" type="number" min="0" step="0.01" placeholder="Ex: 150">
+<div class="form-actions"><button type="submit" id="service-submit">ADICIONAR SERVIÇO</button><button type="button" class="secondary-btn" data-reset="service-form">CANCELAR</button></div>
+</form>
+<div class="admin-list" id="service-list"></div>
+</section>
+<section class="admin-section" id="estudio">
+<h2>INFORMAÇÕES DO ESTÚDIO<span>.</span></h2>
+<form id="studio-form" class="admin-form">
+<label>Nome exibido</label><input id="studio-name" value="VOID — Tattoo & Piercing">
+<label>Texto de apresentação</label><textarea id="studio-description" rows="3"></textarea>
+<label>Endereço</label><input id="studio-address" placeholder="Rua, número, bairro e cidade">
+<label>Horário de funcionamento</label><input id="studio-hours" placeholder="Segunda a sábado, 10h às 19h">
+<label>WhatsApp (com DDI e DDD)</label><input id="studio-whatsapp" placeholder="5581999999999">
+<label>Instagram</label><input id="studio-instagram" placeholder="https://instagram.com/seuperfil">
+<button type="submit">SALVAR INFORMAÇÕES</button>
+</form>
+<p class="admin-note">As informações salvas aqui são exibidas no site público deste navegador.</p>
+</section>
+<section class="admin-section" id="agendamentos">
+<h2>SOLICITAÇÕES DE AGENDAMENTO<span>.</span></h2>
+<p class="admin-note">Solicitações enviadas pelo formulário do site aparecem aqui quando o cliente usa o mesmo navegador/dispositivo. Para receber solicitações de qualquer pessoa, será necessário conectar um servidor.</p>
+<div class="admin-list" id="appointment-list"></div>
+</section>
+<section class="admin-section" id="configuracoes">
+<h2>CONFIGURAÇÕES<span>.</span></h2>
+<p class="admin-note">Os dados desta versão ficam salvos localmente no navegador. Não existe autenticação segura nesta versão. Antes de publicar para uso real, é necessário adicionar servidor, banco de dados e login protegido.</p>
+<button type="button" id="export-data">EXPORTAR DADOS JSON</button>
+<button type="button" id="clear-data" class="danger-btn">APAGAR DADOS LOCAIS</button>
+</section>
+</main>
+<script src="js/utils.js"></script><script src="js/artists.js"></script><script src="js/works.js"></script><script src="js/admin.js"></script>
+</body></html>

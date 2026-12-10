@@ -1,0 +1,551 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090909;
+    color: #F2F2F2;
+    font-family: 'Roboto', sans-serif;
+}
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #C1121F;
+}
+
+.navigation {
+    display: flex;
+    gap: 35px;
+}
+
+.navigation a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: #C1121F;
+}
+
+.header-button {
+    padding: 12px 24px;
+    background: #C1121F;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.hero-content {
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero-subtitle {
+    color: #C1121F;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(65px, 8vw, 110px);
+    line-height: 0.95;
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: #C1121F;
+}
+
+.hero-content p {
+    color: #999;
+    max-width: 370px;
+    line-height: 1.8;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.button-primary,
+.button-secondary {
+    padding: 16px 22px;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.button-primary {
+    background: #C1121F;
+    color: white;
+}
+
+.button-primary:hover {
+    background: #8e0d17;
+}
+
+.button-secondary {
+    border: 1px solid #444;
+    color: white;
+}
+
+.button-secondary:hover {
+    border-color: #C1121F;
+    color: #C1121F;
+}
+
+.hero-image {
+    position: relative;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(9,9,9,0.1),
+            rgba(9,9,9,0.2)
+        ),
+        url('https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=1200');
+    background-size: cover;
+    background-position: center;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(0,0,0,0.7),
+        transparent 60%
+    );
+}
+
+.image-label {
+    position: absolute;
+    bottom: 35px;
+    right: 35px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.services {
+    padding: 100px 8%;
+    background: #101010;
+}
+
+.section-heading span {
+    color: #C1121F;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 45px;
+    margin-top: 15px;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.service-card {
+    padding: 45px;
+    border: 1px solid #292929;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    border-color: #C1121F;
+    transform: translateY(-5px);
+}
+
+.service-card span {
+    color: #C1121F;
+    font-size: 13px;
+}
+
+.service-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 35px;
+    margin-top: 25px;
+}
+
+.service-card p {
+    color: #999;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+footer {
+    padding: 35px 8%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-top: 1px solid #222;
+}
+
+footer p {
+    font-family: 'Oswald', sans-serif;
+}
+
+footer span {
+    color: #C1121F;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+    .header-button {
+        padding: 10px 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 65px 7% 55px;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: clamp(58px, 13vw, 82px);
+    }
+
+    .hero-content p {
+        margin-top: 22px;
+    }
+
+    .hero-buttons {
+        margin-top: 28px;
+        gap: 12px;
+    }
+
+    .hero-image {
+        width: 100%;
+        min-height: 420px;
+        background-position: center;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .services {
+        padding: 75px 7%;
+    }
+
+    .section-heading h2 {
+        font-size: 36px;
+    }
+}
+
+
+.portfolio {
+    padding: 100px 8%;
+    background: #090909;
+}
+
+.portfolio .section-heading p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.portfolio-category {
+    margin-top: 75px;
+}
+
+.category-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #292929;
+    padding-bottom: 18px;
+}
+
+.category-heading h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 38px;
+}
+
+.category-heading h3 span {
+    color: #C1121F;
+}
+
+.category-heading > span {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.gallery-card {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    background: #171717;
+    cursor: pointer;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.gallery-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.9),
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-caption {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    left: 25px;
+}
+
+.gallery-caption span {
+    color: #C1121F;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.gallery-caption h4 {
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+
+    .portfolio {
+        padding: 75px 7%;
+    }
+
+    .portfolio-category {
+        margin-top: 55px;
+    }
+
+    .category-heading h3 {
+        font-size: 32px;
+    }
+
+    .category-heading > span {
+        font-size: 9px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .gallery-card {
+        height: 350px;
+    }
+
+    .gallery-caption {
+        bottom: 20px;
+        left: 20px;
+    }
+}
+
+
+.artists {
+    padding: 100px 8%;
+    background: #101010;
+}
+
+.artists .section-heading p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 55px;
+}
+
+.artist-card {
+    background: #090909;
+    border: 1px solid #292929;
+    transition: 0.4s ease;
+    overflow: hidden;
+}
+
+.artist-card:hover {
+    border-color: #C1121F;
+    transform: translateY(-8px);
+}
+
+.artist-image {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+}
+
+.artist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: 0.6s ease;
+}
+
+.artist-card:hover .artist-image img {
+    filter: grayscale(0%);
+    transform: scale(1.06);
+}
+
+.artist-number {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    background: #C1121F;
+    padding: 7px 12px;
+}
+
+.artist-info {
+    padding: 25px;
+}
+
+.artist-specialty {
+    color: #C1121F;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.artist-info h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    margin-top: 12px;
+}
+
+.artist-info h3 span {
+    color: #C1121F;
+}
+
+.artist-info p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+
+    .artists {
+        padding: 75px 7%;
+    }
+
+    .artists-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .artist-image {
+        height: 380px;
+    }
+
+    .artist-info {
+        padding: 22px;
+    }
+}
+.contact-section{padding:100px 8%;background:#090909}.contact-section .section-heading p{color:#888;margin-top:14px;line-height:1.7}.contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:45px;margin-top:45px}.studio-details{display:flex;flex-direction:column;align-items:flex-start;gap:17px;color:#aaa;line-height:1.7}.studio-details h3{font:30px 'Oswald',sans-serif;color:#fff}.studio-details a{display:inline-block;margin-top:8px}.contact-form{display:grid;gap:10px}.contact-form label{color:#aaa;font-size:13px;margin-top:8px}.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:14px;background:#141414;border:1px solid #333;color:#fff;font:inherit}.contact-form button{padding:16px;background:#C1121F;color:#fff;border:0;font-weight:bold;cursor:pointer;margin-top:12px}.form-feedback{color:#aaa;font-size:13px}.service-price{display:block;color:#C1121F;margin-top:14px;font-weight:700}.artist-social{display:inline-block;color:#C1121F;font-size:11px;letter-spacing:2px;margin-top:12px;text-decoration:none}footer a{color:#999;font-size:11px;text-decoration:none}footer a:hover{color:#C1121F}
+@media(max-width:768px){.contact-layout{grid-template-columns:1fr}.contact-section{padding:75px 7%}}

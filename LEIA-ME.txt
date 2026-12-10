@@ -1,0 +1,31 @@
+VOID — Projeto atualizado
+
+ESTRUTURA
+- index.html: site público
+- admin.html: painel administrativo
+- css/style.css: estilos do site
+- css/admin.css: estilos do painel
+- js/utils.js: armazenamento local no IndexedDB e utilitários
+- js/artists.js: cadastro e exibição de artistas
+- js/works.js: cadastro e exibição de trabalhos
+- js/admin.js: serviços, informações, solicitações e dashboard
+- js/public.js: renderização pública e formulário de contato/agendamento
+
+COMO TESTAR
+1. Extraia a pasta ProjectVoid.
+2. Abra o projeto por um servidor local/Live Preview do editor (não abra os HTML diretamente por file://).
+3. Abra index.html para ver o site.
+4. Abra admin.html para gerenciar o conteúdo.
+5. Cadastre/edite algo no painel e atualize o site público.
+
+ARMAZENAMENTO E LIMITAÇÕES
+- Esta versão salva os dados e imagens no IndexedDB do navegador.
+- Os dados ficam no navegador/dispositivo em que foram cadastrados; não sincronizam entre dispositivos ou usuários.
+- As solicitações de agendamento também ficam no mesmo navegador. Para receber pedidos de clientes reais, será necessário conectar uma API/servidor.
+- O painel ainda não possui autenticação segura. Não publique admin.html como área privada antes de implementar login no servidor e regras de acesso.
+- Faça backups em CONFIGURAÇÕES > EXPORTAR DADOS JSON.
+- Imagens enviadas pelo painel têm limite de 8 MB cada.
+- A primeira abertura cria conteúdo demonstrativo com os artistas e trabalhos de exemplo. Você pode editar ou remover esses itens.
+
+PRÓXIMA ETAPA PARA PRODUÇÃO
+Conectar autenticação, API, banco de dados e armazenamento de imagens em serviço próprio. Não coloque senhas, chaves privadas ou credenciais neste projeto front-end.
