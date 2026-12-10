@@ -562,12 +562,6 @@ section[id] {
     scroll-margin-top: 20px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 100px;
