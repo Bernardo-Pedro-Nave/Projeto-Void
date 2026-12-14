@@ -252,7 +252,10 @@
                 });
 
                 if (error) {
-                    loginMessage.textContent = "Não foi possível entrar. Confira o e-mail e a senha.";
+                    console.error("Erro retornado pelo Supabase:", error);
+                
+                    loginMessage.textContent = "Erro: " + error.message;
+                    return;
                 }
             } catch (error) {
                 console.error("Erro no login:", error);
