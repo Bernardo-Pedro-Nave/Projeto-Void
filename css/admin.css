@@ -458,3 +458,10 @@ html {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+#admin-login-button {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    margin: 25px auto;
+}
